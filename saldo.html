@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Saldo</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+</head>
+<body>
+<div class="atm">
+<h1>💰 SALDO</h1>
+<div id="screenSaldo"></div>
+<button onclick="window.location.href='menu.html'">⬅ Voltar</button>
+<script>
+let usuario = getUsuario()
+document.getElementById("screenSaldo").innerHTML = "Saldo atual: "+usuario.saldo+" Kz"
+</script>
+</div>
+</body>
+</html>

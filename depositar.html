@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Depósito</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+</head>
+<body>
+<div class="atm">
+<h1>🏦 DEPÓSITO</h1>
+<div id="screenDepositar"></div>
+<button onclick="depositar()">🏦 Depositar</button>
+<button onclick="window.location.href='menu.html'">⬅ Voltar</button>
+
+<script>
+function depositar(){
+    let usuario = getUsuario()
+    let valor = parseInt(prompt("Valor depósito"))
+    if(valor>0){
+        usuario.saldo += valor
+        usuario.historico.push("Depósito: "+valor+" Kz")
+        salvar()
+        document.getElementById("screenDepositar").innerHTML="Depositado "+valor+" Kz"
+    }else{
+        document.getElementById("screenDepositar").innerHTML="Valor inválido"
+    }
+}
+</script>
+</div>
+</body>
+</html>

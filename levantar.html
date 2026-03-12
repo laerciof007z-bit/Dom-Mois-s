@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Levantamento</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+</head>
+<body>
+<div class="atm">
+<h1>💵 LEVANTAMENTO</h1>
+<div id="screenLevantar"></div>
+<button onclick="levantar()">💵 Levantar</button>
+<button onclick="window.location.href='menu.html'">⬅ Voltar</button>
+<div id="money">💵💵💵</div>
+<script>
+function levantar(){
+    let usuario = getUsuario()
+    let valor = parseInt(prompt("Valor levantamento"))
+    if(valor>0 && valor<=usuario.saldo){
+        usuario.saldo -= valor
+        usuario.historico.push("Levantamento: "+valor+" Kz")
+        salvar()
+        mostrarDinheiro()
+        document.getElementById("screenLevantar").innerHTML="Retire "+valor+" Kz"
+    }else{
+        document.getElementById("screenLevantar").innerHTML="Saldo insuficiente ou inválido"
+    }
+}
+</script>
+</div>
+</body>
+</html>

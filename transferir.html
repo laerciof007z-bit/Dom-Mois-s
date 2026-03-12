@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Transferência</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+</head>
+<body>
+<div class="atm">
+<h1>💸 TRANSFERÊNCIA</h1>
+<div id="screenTransferir"></div>
+<button onclick="transferir()">💸 Transferir</button>
+<button onclick="window.location.href='menu.html'">⬅ Voltar</button>
+
+<script>
+function transferir(){
+    let usuario = getUsuario()
+    let destino = prompt("Conta destino")
+    let contaDest = contas.find(c=>c.numero==destino)
+    let valor = parseInt(prompt("Valor transferência"))
+    if(!contaDest){alert("Conta destino inválida"); return;}
+    if(valor>0 && valor<=usuario.saldo){
+        usuario.saldo -= valor
+        contaDest.saldo += valor
+        usuario.historico.push("Transferência: "+valor+" Kz para "+destino)
+        contaDest.historico.push("Recebido: "+valor+" Kz de "+usuario.numero)
+        salvar()
+        document.getElementById("screenTransferir").innerHTML="Transferido "+valor+" Kz"
+    }else{
+        document.getElementById("screenTransferir").innerHTML="Saldo insuficiente ou inválido"
+    }
+}
+</script>
+</div>
+</body>
+</html>

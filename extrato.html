@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Extrato</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+</head>
+<body>
+<div style="background-color: #1e293b" class="atm">
+<h1>📄 EXTRATO</h1>
+<div id="screenExtrato"></div>
+<button onclick="window.location.href='menu.html'">⬅ Voltar</button>
+
+<script>
+let usuario = getUsuario()
+document.getElementById("screenExtrato").innerHTML = usuario.historico.length ? usuario.historico.join("<br>") : "Sem movimentos"
+</script>
+</div>
+</body>
+</html>
